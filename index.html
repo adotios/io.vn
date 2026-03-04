@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdotIOS</title>
+    <title>AdotIOS - Hệ Thống Client Roblox</title>
     <style>
+        /* Giữ nguyên Style cũ của bạn và thêm một chút hiệu ứng */
         * {
             margin: 0;
             padding: 0;
@@ -19,6 +20,7 @@
             justify-content: center;
             align-items: center;
             color: white;
+            overflow: hidden;
         }
 
         .card {
@@ -30,6 +32,8 @@
             backdrop-filter: blur(15px);
             text-align: center;
             box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
         }
 
         .icon {
@@ -43,6 +47,13 @@
             align-items: center;
             font-size: 36px;
             color: #5ccfe6;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(92, 207, 230, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(92, 207, 230, 0); }
+            100% { transform: scale(1); }
         }
 
         .title {
@@ -51,9 +62,7 @@
             margin-bottom: 10px;
         }
 
-        .title span {
-            color: #5ccfe6;
-        }
+        .title span { color: #5ccfe6; }
 
         .desc {
             font-size: 15px;
@@ -78,21 +87,63 @@
             transform: scale(1.05);
             box-shadow: 0 10px 30px rgba(92,207,230,0.5);
         }
+
+        /* Nút điều khiển nhạc nhỏ gọn góc màn hình */
+        .music-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 20px;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+        .music-control:hover { opacity: 1; }
     </style>
 </head>
 <body>
 
     <div class="card">
+        <div class="music-control" id="musicBtn">🔇</div>
+
         <div class="icon">⚡</div>
 
         <div class="title">Adot<span>IOS</span></div>
 
         <div class="desc">
-            Hệ thống phân phối ứng dụng iOS chất lượng cao, an toàn và tối ưu tuyệt đối.
+            Hệ thống phân phối client roblox chất lượng cao an toàn tuyệt đối cho người dùng.
         </div>
 
         <a href="#" class="btn">TRẢI NGHIỆM NGAY</a>
     </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicBtn');
+
+        // Vì trình duyệt chặn tự động phát, cần click để bắt đầu
+        btn.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "🔊";
+            } else {
+                music.pause();
+                btn.innerHTML = "🔇";
+            }
+        });
+
+        // Tự động phát khi người dùng tương tác lần đầu với trang
+        document.body.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "🔊";
+            }
+        }, { once: true });
+    </script>
 
 </body>
 </html>
